@@ -1,0 +1,136 @@
+<%- include('layouts/header') %>
+
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Lista zaplanowanych wizyt</h2>
+    </div>
+
+    <div class="card p-4 mb-4 border-0 shadow-sm">
+        <form action="/appointments" method="GET" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Szukaj pacjenta</label>
+                <input type="text" name="search" class="form-control" placeholder="Imię pacjenta..." value="<%= query.search || '' %>">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Szukaj lekarza</label>
+                <input type="text" name="searchDoctor" class="form-control" placeholder="Nazwisko lekarza..." value="<%= query.searchDoctor || '' %>">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Specjalizacja</label>
+                <select name="specialization" class="form-select">
+                    <option value="">Wszystkie</option>
+                    <% const specs = ['Kardiologia', 'Pediatria', 'Neurologia', 'Ortopedia', 'Dermatologia', 'Ginekologia', 'Okulistyka', 'Psychiatria', 'Stomatologia']; %>
+                    <% specs.forEach(spec => { %>
+                        <option value="<%= spec %>" <%= query.specialization === spec ? 'selected' : '' %>><%= spec %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">Wszystkie</option>
+                    <option value="Oczekująca" <%= query.status === 'Oczekująca' ? 'selected' : '' %>>Oczekująca</option>
+                    <option value="Zatwierdzona" <%= query.status === 'Zatwierdzona' ? 'selected' : '' %>>Zatwierdzona</option>
+                    <option value="Zakończona" <%= query.status === 'Zakończona' ? 'selected' : '' %>>Zakończona</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 py-2">Filtruj</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card border-0 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 py-3">Pacjent</th>
+                        <th class="py-3">Lekarz</th>
+                        <th class="py-3">Specjalizacja</th>
+                        <th class="py-3">Termin</th>
+                        <th class="py-3">Status</th>
+                        <th class="text-end pe-4 py-3">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% appointments.forEach(app => { %>
+                    <tr>
+                        <td class="ps-4 fw-bold text-dark"><%= app.patientName %></td>
+                        <td><%= app.doctorName %></td>
+                        <td>
+                            <span class="badge bg-light text-primary border border-primary-subtle px-3 py-2">
+                                <%= app.specialization %>
+                            </span>
+                        </td>
+                        <td>
+                            <div class="small fw-bold"><%= app.date %></div>
+                            <div class="text-muted small"><%= app.time %></div>
+                        </td>
+                        <td>
+                            <% 
+                                let statusClass = 'bg-warning-subtle text-warning'; 
+                                if(app.status === 'Zatwierdzona') statusClass = 'bg-success-subtle text-success';
+                                if(app.status === 'Zakończona') statusClass = 'bg-secondary-subtle text-secondary';
+                            %>
+                            <span class="badge rounded-pill px-3 py-2 <%= statusClass %>">
+                                ● <%= app.status %>
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="/appointments/edit/<%= app._id %>" class="btn btn-sm btn-outline-warning border-0 fw-bold">
+                                Edytuj
+                            </a>
+                            <button 
+                                type="button"
+                                class="btn btn-sm btn-outline-danger border-0 fw-bold"
+                                onclick="setDeleteId('<%= app._id %>')"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal">
+                                Usuń
+                            </button>
+                        </td>
+                    </tr>
+                    <% }) %>
+
+                    <% if (appointments.length === 0) { %>
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <p class="text-muted mb-0">Nie znaleziono żadnych wizyt.</p>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow border-0">
+      <div class="modal-header">
+        <h5 class="modal-title">Potwierdzenie usunięcia</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-0">Czy na pewno chcesz usunąć tę wizytę?</p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+        <form id="deleteForm" method="POST">
+            <button type="submit" class="btn btn-danger">Usuń</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    function setDeleteId(id) {
+        const form = document.getElementById('deleteForm');
+        form.action = '/appointments/' + id + '?_method=DELETE';
+    }
+</script>
+
+<%- include('layouts/footer') %>

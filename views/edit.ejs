@@ -1,0 +1,54 @@
+<%- include('layouts/header') %>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-5 border-0 shadow-sm" style="border-top: 4px solid #ffc107 !important;">
+                <h2 class="mb-4 fw-bold">Edytuj wizytę</h2>
+                <form action="/appointments/<%= appointment._id %>?_method=PUT" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Imię i Nazwisko Pacjenta</label>
+                        <input type="text" name="patientName" class="form-control py-2" value="<%= appointment.patientName %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Lekarz prowadzący</label>
+                        <input type="text" name="doctorName" class="form-control py-2" value="<%= appointment.doctorName %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Specjalizacja</label>
+                        <select name="specialization" class="form-select py-2">
+                            <% const specs = ['Kardiologia', 'Pediatria', 'Neurologia', 'Ortopedia', 'Dermatologia', 'Ginekologia', 'Okulistyka', 'Psychiatria', 'Stomatologia']; %>
+                            <% specs.forEach(spec => { %>
+                                <option value="<%= spec %>" <%= appointment.specialization === spec ? 'selected' : '' %>><%= spec %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Status wizyty</label>
+                        <select name="status" class="form-select py-2">
+                            <option value="Oczekująca" <%= appointment.status === 'Oczekująca' ? 'selected' : '' %>>Oczekująca</option>
+                            <option value="Zatwierdzona" <%= appointment.status === 'Zatwierdzona' ? 'selected' : '' %>>Zatwierdzona</option>
+                            <option value="Zakończona" <%= appointment.status === 'Zakończona' ? 'selected' : '' %>>Zakończona</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-muted small fw-bold">Data</label>
+                            <input type="date" name="date" class="form-control py-2" value="<%= appointment.date %>" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-muted small fw-bold">Godzina</label>
+                            <input type="time" name="time" class="form-control py-2" value="<%= appointment.time %>" required>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning py-2 fw-bold">Zapisz zmiany</button>
+                        <a href="/appointments" class="btn btn-light text-muted fw-bold">Powrót do listy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('layouts/footer') %>

@@ -1,0 +1,51 @@
+<%- include('layouts/header') %>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-5 border-0 shadow-sm">
+                <h2 class="mb-4 fw-bold">Dodaj nową wizytę</h2>
+                <form action="/appointments" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Imię i Nazwisko Pacjenta</label>
+                        <input type="text" name="patientName" class="form-control py-2" required placeholder="np. Jan Kowalski">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Lekarz prowadzący</label>
+                        <input type="text" name="doctorName" class="form-control py-2" required placeholder="np. dr Adam Nowak">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Specjalizacja</label>
+                        <select name="specialization" class="form-select py-2">
+                            <option value="Kardiologia">Kardiologia</option>
+                            <option value="Pediatria">Pediatria</option>
+                            <option value="Neurologia">Neurologia</option>
+                            <option value="Ortopedia">Ortopedia</option>
+                            <option value="Dermatologia">Dermatologia</option>
+                            <option value="Ginekologia">Ginekologia</option>
+                            <option value="Okulistyka">Okulistyka</option>
+                            <option value="Psychiatria">Psychiatria</option>
+                            <option value="Stomatologia">Stomatologia</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-muted small fw-bold">Data</label>
+                            <input type="date" name="date" class="form-control py-2" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-muted small fw-bold">Godzina</label>
+                            <input type="time" name="time" class="form-control py-2" required>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary py-2 fw-bold">Zarezerwuj wizytę</button>
+                        <a href="/dashboard" class="btn btn-light text-muted fw-bold">Anuluj</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('layouts/footer') %>
